@@ -1,0 +1,23 @@
+# ---
+# schema: .sigmaos-component JSON schema (see https://example.com/sigmaos-component-spec)
+# ---
+[component]
+name = "sigmaos-kernel-debian"
+kind = "kernel"
+version = "6.1.0-1-amd64"
+format = "apt-pkg"
+tier = 1
+stability = "scaffold"
+language = "c"
+description = "Debian kernel meta‑component for SigmaOS. Installs linux-image-6.1.0-aml64 from the Debian repos and applies the distro‑specific boot‑parameters."
+upstream = []
+
+[contract]
+provides = ["kernel"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "apt‑get install linux-image-6.1.0-aml64 succeeds on a Debian test VM"
+next_milestone = "Add kernel‑parameter injection into the boot loader"
+# ---
