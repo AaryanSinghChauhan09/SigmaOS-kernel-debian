@@ -1,50 +1,64 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #![forbid(unsafe_code)]
+#![deny(clippy::all)]
+//! sigmaos-kernel-debian — Debian Trixie kernel meta-info and boot-parameter validator.
+
+use std::env;
 use std::process::ExitCode;
-pub struct State {
-    pub running: bool,
-}
-impl State {
-    pub const fn new() -> Self {
-        Self { running: false }
-    }
-    pub fn start(&mut self) -> Result<(), &'static str> {
-        if self.running {
-            return Err("already running");
+
+const USAGE: &str = "usage: sigmaos-kernel-debian <command> [args]\n\
+commands:\n\
+  meta                         print suite, meta-package, and default cmdline\n\
+  validate-cmdline <params>    reject unsafe or malformed kernel parameters";
+
+const FORBIDDEN_PARAMS: &[&str] = &["init=/bin/sh", "init=/bin/bash", "selinux=0", "apparmor=0"];
+
+fn validate_cmdline(params: &str) -> Result<(), String> {
+    for tok in params.split_whitespace() {
+        if FORBIDDEN_PARAMS.contains(&tok) {
+            return Err(format!("insecure boot parameter rejected: '{tok}'"));
         }
-        self.running = true;
-        Ok(())
-    }
-    pub fn stop(&mut self) -> Result<(), &'static str> {
-        if !self.running {
-            return Err("not running");
+        if tok.contains([';', '|', '`', '$']) {
+            return Err(format!("invalid shell metacharacter in parameter '{tok}'"));
         }
-        self.running = false;
-        Ok(())
     }
+    Ok(())
 }
+
 fn main() -> ExitCode {
-    println!("SigmaOS v0.1.0");
-    ExitCode::SUCCESS
-}
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn start_stop() {
-        let mut s = State::new();
-        s.start().unwrap();
-        s.stop().unwrap();
-    }
-    #[test]
-    fn double_start_fails() {
-        let mut s = State::new();
-        s.start().unwrap();
-        assert!(s.start().is_err());
-    }
-    #[test]
-    fn stop_when_stopped_fails() {
-        let mut s = State::new();
-        assert!(s.stop().is_err());
+    let args: Vec<String> = env::args().skip(1).collect();
+    let Some(cmd) = args.first().map(String::as_str) else {
+        eprintln!("{USAGE}");
+        return ExitCode::from(2);
+    };
+    match cmd {
+        "-h" | "--help" => {
+            println!("{USAGE}");
+            ExitCode::SUCCESS
+        }
+        "meta" => {
+            println!("suite=trixie");
+            println!("package=linux-image-amd64");
+            println!("cmdline=quiet splash lockdown=integrity");
+            ExitCode::SUCCESS
+        }
+        "validate-cmdline" => {
+            let params = args[1..].join(" ");
+            match validate_cmdline(&params) {
+                Ok(()) => {
+                    println!("valid: {params}");
+                    ExitCode::SUCCESS
+                }
+                Err(e) => {
+                    eprintln!("sigmaos-kernel-debian: {e}");
+                    ExitCode::FAILURE
+                }
+            }
+        }
+        other => {
+            eprintln!("sigmaos-kernel-debian: unknown command '{other}'");
+            eprintln!("{USAGE}");
+            ExitCode::from(2)
+        }
     }
 }
