@@ -1,6 +1,6 @@
 ---
 name: sigmaos-kernel-debian-maintenance
-description: Maintain SigmaOS-kernel-debian (sigmaos): Debian kernel meta‑component for SigmaOS. Installs linux-image-6.1.0-aml64 from the Debian repos and applies the distro‑specific boot‑parameters.
+description: "Maintain SigmaOS-kernel-debian (sigmaos): Debian kernel meta‑component for SigmaOS. Installs linux-image-6.1.0-aml64 from the Debian repos and applies the distro‑specific boot‑parameters."
 ---
 
 # SigmaOS-kernel-debian Maintenance & Parity Skill
