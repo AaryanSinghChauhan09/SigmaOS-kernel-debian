@@ -7,11 +7,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-kernel-debian
-- **Description:** Debian kernel meta‑component for SigmaOS. Installs linux-image-6.1.0-aml64 from the Debian repos and applies the distro‑specific boot‑parameters.
-- **Implementation:** No source files detected (meta/docs only)
-- **Language:** shell · **Maturity:** Stable
-- **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: add STATUS.md with status, connections, AI rules, and roadmap (2026-12-08)
+- **Description:** Debian Trixie kernel meta-component for SigmaOS. Tracks linux-image-amd64 and validates boot parameters.
+- **Implementation:** Rust crate — 1 source file(s), ~64 LOC
+- **Language:** rust · **Maturity:** Stable
+- **Tests:** `tests/` present · **CI workflows:** 1
+- **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
 - **Working tree:** clean
 
 ## Connection status
@@ -43,3 +43,7 @@ Fleet-wide rules (apply to every change in this repo):
 - Never commit secrets/keys/tokens — env vars or a secret manager only.
 - Component docs live in the GitHub Wiki; this file is generated status,
   not prose documentation.
+- SigmaOS ships Arch-derived and Debian-derived (trixie) tracks. For
+  Debian-edition work follow the readiness gates in `STATUS.md`
+  (§4.1/§4.1a): d-i preseed parity, `--dry-run`-first destructive ops,
+  lintian/piuparts gates, signed `InRelease`, snapshot pinning.
