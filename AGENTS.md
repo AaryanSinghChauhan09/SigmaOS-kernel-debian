@@ -1,4 +1,4 @@
-# AGENTS.md — SigmaOS kernel variant
+# AGENTS.md — SigmaOS-kernel-debian
 
 Machine-readable rules for AI agents working in this repository.
 
