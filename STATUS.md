@@ -69,3 +69,16 @@ Architectural and reliability patterns inspired by mature open-source components
       initramfs-tools), not a foreign layout.
 - [ ] Boot-parameter defaults must match the live image's
       `bootappend-live` line in `iso/debian-live`.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Stable`
+- **Next milestone:** Integration with system profile
+- **Test evidence:** Component builds and functions correctly
+- Declared next milestone: Integration with system profile
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
