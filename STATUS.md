@@ -68,7 +68,7 @@ Architectural and reliability patterns inspired by mature open-source components
       path must use Debian kernel packaging (`/boot/vmlinuz-*` +
       initramfs-tools), not a foreign layout.
 - [ ] Boot-parameter defaults must match the live image's
-      `bootappend-live` line in `iso/debian-live`.
+      `bootappend-live` line in `SigmaOS-ISO/iso/debian-live`.
 
 <!-- sigmaos-whats-next:begin -->
 
