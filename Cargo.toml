@@ -3,7 +3,7 @@ name = "sigmaos-kernel-debian"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component: SigmaOS-kernel-debian"
+description = "Debian Trixie kernel meta-component for SigmaOS. Tracks linux-image-amd64 and validates boot parameters."
 [[bin]]
 name = "sigmaos-kernel-debian"
 path = "src/main.rs"
