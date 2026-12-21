@@ -1,34 +1,51 @@
 # SigmaOS-kernel-debian
 
-debian-inspired Linux kernel configuration for SigmaOS.
+Debian-track kernel profile for SigmaOS — ships a fragment `.config`
+(based on the Linux 6.6.x Debian x86_64 config), a default
+`kernel.params` cmdline, and a small CLI that prints suite metadata
+and validates boot parameters.
 
-## Overview
+- **Category:** Boot / Kernel
+- **Language:** Rust
 
-Provides a comprehensive kernel configuration optimized for debian-based systems. Includes security hardening, performance tuning, and debian-specific optimizations.
+## Contents
 
-## Features
+- `config` — kernel fragment config (64-bit x86_64, SMP,
+  `PREEMPT_DYNAMIC`, HZ=1000, BTRFS/EXT4/XFS, hardware drivers)
+- `kernel.params` — default cmdline
+  (`root=UUID=__ROOT_UUID__ ro quiet splash` — UUID filled by the
+  installer)
+- `sigmaos-kernel-debian` — validator binary
 
-- **Security hardening**: KASAN, FORTIFY_SOURCE, STACKPROTECTOR, RANDOMIZE_BASE
-- **Performance tuning**: PREEMPT_DYNAMIC, CPU_FREQ governors, SLUB allocator
-- **Filesystem support**: BTRFS, EXT4, XFS, ZFS
-- **Hardware support**: GPU drivers, network drivers, storage controllers
-- **debian optimizations**: Distro-specific kernel parameters
+## CLI
 
-## Configuration
-
-The kernel configuration is in `config` file. Boot parameters are in `kernel.params`.
-
-## Build
-
-```bash
-make defconfig
-./scripts/config --file config --enable CONFIG_VIRTIO
-make -j$(nproc)
-make modules_install install
 ```
+sigmaos-kernel-debian meta                     # suite/meta-pkg/default cmdline
+sigmaos-kernel-debian validate-cmdline <params>  # reject unsafe params
+```
+
+`validate-cmdline` rejects shell metacharacters and a forbidden list:
+`init=/bin/sh`, `init=/bin/bash`, `selinux=0`, `apparmor=0` — these
+would weaken the integrity posture the Debian track relies on.
+
+This is **not** a kernel build tree — the config is consumed by
+[SigmaOS-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel)
+/ [SigmaOS-kernel-image](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-image)
+and the ISO build.
+
+## Build & Test
+
+```sh
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
+```
+
+Part of the SigmaOS multi-repository component ecosystem.
 
 ## See Also
 
-- [SigmaOS-kernel-generic](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-generic) — Generic kernel
-- [SigmaOS-sigma-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-sigma-kernel) — Core kernel implementation
-- [SigmaOS-initramfs](https://github.com/AaryanSinghChauhan09/SigmaOS-initramfs) — Initramfs builder
+- [SigmaOS-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel) — kernel build
+- [SigmaOS-initramfs](https://github.com/AaryanSinghChauhan09/SigmaOS-initramfs) — initramfs builder
+- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
