@@ -1,6 +1,6 @@
 # SigmaOS-kernel-debian Component Wiki
 
-Debian Trixie kernel meta-component for SigmaOS. Tracks linux-image-amd64 and validates boot parameters.
+Debian Trixie kernel meta-component for SigmaOS. Tracks linux-image-amd64 and validates boot parameters
 
 ## Overview
 
