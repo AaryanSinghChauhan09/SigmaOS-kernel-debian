@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-kernel-debian
 - **Description:** Debian Trixie kernel meta-component for SigmaOS. Tracks linux-image-amd64 and validates boot parameters.
-- **Implementation:** Rust — 2 source file(s), ~92 LOC + 1 shell script(s), ~76 LOC
+- **Implementation:** Rust — 4 source file(s), ~355 LOC + 1 shell script(s), ~76 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** skills: add 10-distro parity benchmarks (2026-12-24)
-- **Working tree:** clean
+- **Working tree:** 4 uncommitted change(s)
 
 ## Connection status
 

@@ -4,9 +4,18 @@ version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-debian"
-description = "Debian Trixie kernel meta-component for SigmaOS. Tracks linux-image-amd64 and validates boot parameters."
+description = "Debian Trixie kernel meta-component: apt package plan, initramfs-tools modules, kernel cmdline + boot-param validator"
+[lib]
+name = "sigmaos_kernel_debian_lib"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
 [[bin]]
 name = "sigmaos-kernel-debian"
 path = "src/main.rs"
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }
+thiserror = "1.0"
+
+[dev-dependencies]
+pretty_assertions = "1.4"

@@ -23,7 +23,7 @@ depends_on = []
 
 [maturity]
 status = "Stable"
-test_evidence = "Component builds and functions correctly"
+test_evidence = "cargo test --offline (7 tests: 6 profile/initramfs/install-plan unit tests + 1 CLI integration test)"
 next_milestone = "Integration with system profile"
 
 # ---
