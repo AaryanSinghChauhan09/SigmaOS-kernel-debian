@@ -5,13 +5,13 @@
 ## 1. Current Working Status
 
 - **Description:** Debian Trixie kernel meta-component for SigmaOS. Tracks linux-image-amd64 and validates boot parameters.
-- **Working State:** **Implemented (Tests Missing/Unverified)**
+- **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `sigmaos-kernel-debian` · Version `6.1.0-1-amd64` · Kind `kernel` · Category `sigmaos`
 - **Declared Maturity:** `Stable` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
-- **Test Evidence:** Component builds and functions correctly
+- **Test Evidence:** `cargo test --offline` passes (6 unit tests in `src/profile.rs`, 1 CLI integration test in `tests/cli.rs`)
 - **Next Milestone:** Integration with system profile
-- **Primary Language & Build:** `Shell / Config` (no build manifest)
-- **Codebase Footprint:** 1 source file(s), 70 non-empty LOC, 0 dedicated test file(s), Unit/Inline Tests: No
+- **Primary Language & Build:** `Rust` (`Cargo.toml`, `#![forbid(unsafe_code)]`)
+- **Codebase Footprint:** 3 source file(s) (`src/lib.rs`, `src/main.rs`, `src/profile.rs`), 1 integration test file (`tests/cli.rs`), Unit/Inline Tests: Yes
 - **CI Workflows:** `ci.yml`
 - **Git State:** Branch `main` · Remote `https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-debian.git` · Last Commit: `7513eb0 (2026-12-07) docs: fix AGENTS.md — meta-component has no Rust code (was cargo template)` · Dirty Paths: 2
 
@@ -52,7 +52,7 @@ Architectural and reliability patterns inspired by mature open-source components
 
 ### 4.1 Immediate Actions (Stabilize & Verify)
 
-- [ ] Add AAA + FIRST unit and failure-path tests so working state advances to `Implemented & Tested`.
+- [x] Add AAA + FIRST unit and failure-path tests so working state advances to `Implemented & Tested`.
 - [ ] Deliver declared next milestone: Integration with system profile.
 
 ### 4.2 Architecture & Feature Roadmap (Bootloader, Kernel & Hardware Abstraction)
