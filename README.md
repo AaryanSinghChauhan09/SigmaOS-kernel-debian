@@ -51,6 +51,12 @@ Plan/config *generation* only — does not run apt, update-initramfs,
 or update-grub. Replaces the thin meta+validator CLI with the full
 profile model used by `SigmaOS-kernel-ubuntu`/`SigmaOS-kernel-arch`.
 
+## See Also
+
+- [SigmaOS-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel) — Kernel interface for SigmaOS userspace — read-only inspection: release/version, boot cmdline, loaded modules, sysctl params, feature probes (namespaces, cgroups, eBPF, io_uring, LSM)
+- [SigmaOS-system-profile](https://github.com/AaryanSinghChauhan09/SigmaOS-system-profile) — system profiles
+- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
+
 ## Build & Test
 
 ```sh
