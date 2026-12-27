@@ -5,11 +5,11 @@
 ## 1. Current Working Status
 
 - **Description:** Debian Trixie kernel meta-component for SigmaOS. Tracks linux-image-amd64 and validates boot parameters.
-- **Working State:** **Implemented & Tested**
+- **Working State:** **Implemented (Tests Passing)**
 - **Component Metadata:** Name `sigmaos-kernel-debian` · Version `6.1.0-1-amd64` · Kind `kernel` · Category `sigmaos`
 - **Declared Maturity:** `Stable` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
-- **Test Evidence:** `cargo test --offline` passes (6 unit tests in `src/profile.rs`, 1 CLI integration test in `tests/cli.rs`)
-- **Next Milestone:** Integration with system profile
+- **Test Evidence:** 7 tests green; CLI e2e verified (demo/params/plan/modules/conf/packages; validate-cmdline rejects init=/bin/sh and metacharacters); cargo clippy -D warnings clean
+- **Next Milestone:** kernel flavor variants (backports/rt), dracut backend, live patching, secure-boot shim signing
 - **Primary Language & Build:** `Rust` (`Cargo.toml`, `#![forbid(unsafe_code)]`)
 - **Codebase Footprint:** 3 source file(s) (`src/lib.rs`, `src/main.rs`, `src/profile.rs`), 1 integration test file (`tests/cli.rs`), Unit/Inline Tests: Yes
 - **CI Workflows:** `ci.yml`
