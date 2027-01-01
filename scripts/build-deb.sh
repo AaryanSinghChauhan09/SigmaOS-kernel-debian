@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: Debian Trixie kernel meta-component: apt package plan, initramfs-tools modules, kernel cmdline + boot-param va
- Debian Trixie kernel meta-component: apt package plan, initramfs-tools modules, kernel cmdline + boot-param va
+ SigmaOS component: Debian Trixie kernel meta-component: apt package plan, initramfs-tools modules, kernel cmdline + boot-param va
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
